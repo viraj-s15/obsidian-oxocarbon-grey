@@ -261,9 +261,13 @@ body:not(.is-mobile, .oxg-show-view-header) {
 /* overflow is hidden so that invisible buttons cannot catch clicks meant
    for the first rows of the file list. The direct-child scope leaves the
    backlinks embedded under a note alone, as Border does. */
-body:not(.is-mobile, .oxg-show-nav-header) {
-  :is(.workspace-leaf-content, .view-content) > .nav-header .nav-buttons-container {
-    height: 8px;
+body:not(.is-mobile, .oxg-show-nav-header) :is(.workspace-leaf-content, .view-content) > .nav-header {
+  --oxg-nav-buttons-strip: 8px;
+  --oxg-nav-buttons-height: 32px;
+  --oxg-search-height: 30px;
+
+  .nav-buttons-container {
+    height: var(--oxg-nav-buttons-strip);
     overflow: hidden;
     opacity: 0;
     transition:
@@ -271,7 +275,7 @@ body:not(.is-mobile, .oxg-show-nav-header) {
       opacity var(--oxg-hide);
   }
 
-  :is(.workspace-leaf-content, .view-content) > .nav-header .search-input-container {
+  .search-input-container {
     height: 0;
     margin: 0 auto;
     overflow: hidden;
@@ -282,19 +286,19 @@ body:not(.is-mobile, .oxg-show-nav-header) {
       opacity var(--oxg-hide);
   }
 
-  :is(.workspace-leaf-content, .view-content) > .nav-header:hover .nav-buttons-container,
-  .workspace-tab-header-container:hover ~ .workspace-tab-container :is(.workspace-leaf-content, .view-content) > .nav-header .nav-buttons-container {
-    height: 32px;
+  &:hover .nav-buttons-container,
+  .workspace-tab-header-container:hover ~ .workspace-tab-container & .nav-buttons-container {
+    height: var(--oxg-nav-buttons-height);
     opacity: 1;
     transition:
       height var(--oxg-reveal),
       opacity var(--oxg-reveal);
   }
 
-  :is(.workspace-leaf-content, .view-content) > .nav-header:hover .search-input-container,
-  :is(.workspace-leaf-content, .view-content) > .nav-header:focus-within .search-input-container,
-  .workspace-tab-header-container:hover ~ .workspace-tab-container :is(.workspace-leaf-content, .view-content) > .nav-header .search-input-container {
-    height: 30px;
+  &:hover .search-input-container,
+  &:focus-within .search-input-container,
+  .workspace-tab-header-container:hover ~ .workspace-tab-container & .search-input-container {
+    height: var(--oxg-search-height);
     margin: 6px auto 4px;
     opacity: 1;
     transition:
@@ -316,8 +320,9 @@ body:not(.is-mobile, .oxg-show-status-bar) .status-bar {
 }
 
 /* --ribbon-width is not an animatable property, so the width snaps and only
-   the icons fade. */
+   the icons fade. 44px is Obsidian's default ribbon width. */
 body:not(.is-mobile, .oxg-show-ribbon) .workspace-ribbon.side-dock-ribbon {
+  --oxg-ribbon-width: 44px;
   --ribbon-width: var(--oxg-hover-strip);
 
   > * {
@@ -326,7 +331,7 @@ body:not(.is-mobile, .oxg-show-ribbon) .workspace-ribbon.side-dock-ribbon {
   }
 
   &:hover {
-    --ribbon-width: 44px;
+    --ribbon-width: var(--oxg-ribbon-width);
   }
 
   &:hover > * {
@@ -420,33 +425,34 @@ h6,
 }
 
 body:not(.oxg-no-heading-bars) {
-  .markdown-rendered > :is(h1, h2, h3, h4, h5, h6),
-  .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) {
+  --oxg-heading-bar-width: 3px;
+  --oxg-heading-bar-gap: 6px;
+  --oxg-heading-bar-inset: 4px;
+
+  :is(.markdown-rendered, .markdown-preview-sizer > div) > :is(h1, h2, h3, h4, h5, h6) {
     position: relative;
-    padding-inline-start: 9px;
+    padding-inline-start: calc(var(--oxg-heading-bar-width) + var(--oxg-heading-bar-gap));
   }
 
-  .markdown-rendered > :is(h1, h2, h3, h4, h5, h6)::before,
-  .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6)::before {
-    position: absolute;
-    top: 4px;
-    left: 0;
-    width: 3px;
-    height: calc(1.2em - 8px);
+  :is(.markdown-rendered, .markdown-preview-sizer > div) > :is(h1, h2, h3, h4, h5, h6)::before,
+  .is-live-preview .HyperMD-header::before {
+    width: var(--oxg-heading-bar-width);
+    height: calc(1.2em - 2 * var(--oxg-heading-bar-inset));
     border-radius: var(--radius-m);
     background-color: var(--oxg-heading-bar);
     content: "";
+  }
+
+  :is(.markdown-rendered, .markdown-preview-sizer > div) > :is(h1, h2, h3, h4, h5, h6)::before {
+    position: absolute;
+    top: var(--oxg-heading-bar-inset);
+    left: 0;
   }
 
   .is-live-preview .HyperMD-header::before {
     display: inline-block;
-    width: 3px;
-    height: calc(1.2em - 8px);
-    margin-right: 6px;
-    border-radius: var(--radius-m);
-    background-color: var(--oxg-heading-bar);
-    content: "";
-    transform: translateY(4px);
+    margin-right: var(--oxg-heading-bar-gap);
+    transform: translateY(var(--oxg-heading-bar-inset));
   }
 
   .markdown-preview-view .heading-collapse-indicator {

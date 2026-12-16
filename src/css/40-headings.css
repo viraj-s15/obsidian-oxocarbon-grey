@@ -29,33 +29,34 @@ h6,
 }
 
 body:not(.oxg-no-heading-bars) {
-  .markdown-rendered > :is(h1, h2, h3, h4, h5, h6),
-  .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) {
+  --oxg-heading-bar-width: 3px;
+  --oxg-heading-bar-gap: 6px;
+  --oxg-heading-bar-inset: 4px;
+
+  :is(.markdown-rendered, .markdown-preview-sizer > div) > :is(h1, h2, h3, h4, h5, h6) {
     position: relative;
-    padding-inline-start: 9px;
+    padding-inline-start: calc(var(--oxg-heading-bar-width) + var(--oxg-heading-bar-gap));
   }
 
-  .markdown-rendered > :is(h1, h2, h3, h4, h5, h6)::before,
-  .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6)::before {
-    position: absolute;
-    top: 4px;
-    left: 0;
-    width: 3px;
-    height: calc(1.2em - 8px);
+  :is(.markdown-rendered, .markdown-preview-sizer > div) > :is(h1, h2, h3, h4, h5, h6)::before,
+  .is-live-preview .HyperMD-header::before {
+    width: var(--oxg-heading-bar-width);
+    height: calc(1.2em - 2 * var(--oxg-heading-bar-inset));
     border-radius: var(--radius-m);
     background-color: var(--oxg-heading-bar);
     content: "";
+  }
+
+  :is(.markdown-rendered, .markdown-preview-sizer > div) > :is(h1, h2, h3, h4, h5, h6)::before {
+    position: absolute;
+    top: var(--oxg-heading-bar-inset);
+    left: 0;
   }
 
   .is-live-preview .HyperMD-header::before {
     display: inline-block;
-    width: 3px;
-    height: calc(1.2em - 8px);
-    margin-right: 6px;
-    border-radius: var(--radius-m);
-    background-color: var(--oxg-heading-bar);
-    content: "";
-    transform: translateY(4px);
+    margin-right: var(--oxg-heading-bar-gap);
+    transform: translateY(var(--oxg-heading-bar-inset));
   }
 
   .markdown-preview-view .heading-collapse-indicator {

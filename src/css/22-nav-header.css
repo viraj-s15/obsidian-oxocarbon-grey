@@ -1,9 +1,13 @@
 /* overflow is hidden so that invisible buttons cannot catch clicks meant
    for the first rows of the file list. The direct-child scope leaves the
    backlinks embedded under a note alone, as Border does. */
-body:not(.is-mobile, .oxg-show-nav-header) {
-  :is(.workspace-leaf-content, .view-content) > .nav-header .nav-buttons-container {
-    height: 8px;
+body:not(.is-mobile, .oxg-show-nav-header) :is(.workspace-leaf-content, .view-content) > .nav-header {
+  --oxg-nav-buttons-strip: 8px;
+  --oxg-nav-buttons-height: 32px;
+  --oxg-search-height: 30px;
+
+  .nav-buttons-container {
+    height: var(--oxg-nav-buttons-strip);
     overflow: hidden;
     opacity: 0;
     transition:
@@ -11,7 +15,7 @@ body:not(.is-mobile, .oxg-show-nav-header) {
       opacity var(--oxg-hide);
   }
 
-  :is(.workspace-leaf-content, .view-content) > .nav-header .search-input-container {
+  .search-input-container {
     height: 0;
     margin: 0 auto;
     overflow: hidden;
@@ -22,19 +26,19 @@ body:not(.is-mobile, .oxg-show-nav-header) {
       opacity var(--oxg-hide);
   }
 
-  :is(.workspace-leaf-content, .view-content) > .nav-header:hover .nav-buttons-container,
-  .workspace-tab-header-container:hover ~ .workspace-tab-container :is(.workspace-leaf-content, .view-content) > .nav-header .nav-buttons-container {
-    height: 32px;
+  &:hover .nav-buttons-container,
+  .workspace-tab-header-container:hover ~ .workspace-tab-container & .nav-buttons-container {
+    height: var(--oxg-nav-buttons-height);
     opacity: 1;
     transition:
       height var(--oxg-reveal),
       opacity var(--oxg-reveal);
   }
 
-  :is(.workspace-leaf-content, .view-content) > .nav-header:hover .search-input-container,
-  :is(.workspace-leaf-content, .view-content) > .nav-header:focus-within .search-input-container,
-  .workspace-tab-header-container:hover ~ .workspace-tab-container :is(.workspace-leaf-content, .view-content) > .nav-header .search-input-container {
-    height: 30px;
+  &:hover .search-input-container,
+  &:focus-within .search-input-container,
+  .workspace-tab-header-container:hover ~ .workspace-tab-container & .search-input-container {
+    height: var(--oxg-search-height);
     margin: 6px auto 4px;
     opacity: 1;
     transition:

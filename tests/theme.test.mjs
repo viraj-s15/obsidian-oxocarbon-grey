@@ -1,15 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { render } from '../src/theme.mjs';
-import { hsl, rgb } from '../src/variables.mjs';
+import { alpha, hsl, rgb } from '../src/variables.mjs';
 
 const css = render();
 
 const classToggles = () =>
   new Set(
-    [...css.matchAll(/id: (oxg-[\w-]+)\n\s+title: .*\n(?:\s+description: .*\n)?\s+type: ([\w-]+)/g)]
-      .filter(([, , type]) => type === 'class-toggle')
-      .map(([, id]) => id),
+    css
+      .match(/\/\* @settings([\s\S]*?)\*\//)[1]
+      .split(/^\s*-\s*$/m)
+      .filter((entry) => /^\s*type: class-toggle$/m.test(entry))
+      .map((entry) => entry.match(/^\s*id: (\S+)$/m)[1]),
   );
 
 test('every --oxg variable that the CSS reads is defined', () => {
@@ -37,4 +39,10 @@ test('hsl converts greys and each hue sector', () => {
 
 test('rgb gives the comma-separated channels Obsidian expects', () => {
   assert.equal(rgb('#ee5396'), '238, 83, 150');
+});
+
+test('alpha appends the opacity as a two-digit hex channel', () => {
+  assert.equal(alpha('#be95ff', 0), '#be95ff00');
+  assert.equal(alpha('#be95ff', 0.25), '#be95ff40');
+  assert.equal(alpha('#be95ff', 1), '#be95ffff');
 });
