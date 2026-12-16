@@ -1,6 +1,6 @@
 /* overflow is hidden so that invisible buttons cannot catch clicks meant
    for the first rows of the file list. The direct-child scope leaves the
-   backlinks embedded under a note alone, as Border does. */
+   backlinks embedded under a note alone. */
 body:not(.is-mobile, .oxg-show-nav-header) :is(.workspace-leaf-content, .view-content) > .nav-header {
   --oxg-nav-buttons-strip: 8px;
   --oxg-nav-buttons-height: 32px;

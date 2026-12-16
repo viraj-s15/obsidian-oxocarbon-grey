@@ -1,6 +1,5 @@
-/* Border waits 75 ms before it shows a bar and 600 ms before it hides one.
-   Bars here appear at once and hide after a short delay, which keeps them
-   from flickering when the pointer only passes over them. */
+/* Bars appear at once and hide after a short delay, which keeps them from
+   flickering when the pointer only passes over them. */
 body {
   --oxg-ease: cubic-bezier(0.2, 0, 0, 1);
   --oxg-reveal: 100ms var(--oxg-ease);
